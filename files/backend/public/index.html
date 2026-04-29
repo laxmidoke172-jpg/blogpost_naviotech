@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Blog</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Toast Notification ─────────────────────────────── -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">✦</span>
+        <h1>The Daily Blog</h1>
+      </div>
+      <p class="tagline">Write. Share. Remember.</p>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────── -->
+  <main class="container">
+
+    <!-- New Post Form -->
+    <section class="form-section" id="form-section">
+      <h2 class="section-title">New Post</h2>
+      <form id="post-form" novalidate>
+        <div class="field">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Give your post a title…"
+            autocomplete="off"
+            maxlength="255"
+          />
+          <span class="field-error" id="title-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="content">Content</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="6"
+            placeholder="What's on your mind?"
+          ></textarea>
+          <span class="field-error" id="content-error"></span>
+        </div>
+
+        <!-- Hidden field — holds the id when editing -->
+        <input type="hidden" id="edit-id" value="" />
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            <span class="btn-icon">＋</span> Publish Post
+          </button>
+          <button type="button" id="cancel-btn" class="btn btn-ghost" hidden>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Divider -->
+    <div class="divider"><span>Latest Posts</span></div>
+
+    <!-- Posts Feed -->
+    <section id="posts-section" aria-label="Blog posts">
+      <!-- Loading skeleton shown while fetching -->
+      <div id="loading" class="loading-wrap" aria-label="Loading posts">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <!-- Posts injected here by script.js -->
+      <div id="posts-list"></div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No posts yet — write the first one! 👆</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Edit Modal ──────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay" hidden aria-modal="true" role="dialog">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <h2 class="modal-title">Edit Post</h2>
+
+      <form id="edit-form" novalidate>
+        <input type="hidden" id="modal-id" />
+
+        <div class="field">
+          <label for="modal-title">Title</label>
+          <input
+            type="text"
+            id="modal-title"
+            placeholder="Post title…"
+            maxlength="255"
+          />
+          <span class="field-error" id="modal-title-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="modal-content">Content</label>
+          <textarea id="modal-content" rows="7" placeholder="Post content…"></textarea>
+          <span class="field-error" id="modal-content-error"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" id="modal-cancel" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
